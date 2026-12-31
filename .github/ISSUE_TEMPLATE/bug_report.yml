@@ -1,0 +1,87 @@
+name: Bug report
+description: Report broken behavior.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting a bug. Check that your report includes no private recordings, transcripts, or copyrighted audio.
+
+  - type: dropdown
+    id: component
+    attributes:
+      label: Component
+      options:
+        - pcast core CLI
+        - pcast-mcp
+        - pcast-* plugin
+        - Build / CMake
+        - Documentation
+        - Other
+    validations:
+      required: true
+
+  - type: dropdown
+    id: os
+    attributes:
+      label: Operating system
+      options:
+        - Windows 11
+        - Windows 10
+        - Ubuntu 24.04
+        - Other Linux (untested)
+        - macOS (untested)
+    validations:
+      required: true
+
+  - type: input
+    id: version
+    attributes:
+      label: pcast version or commit
+      placeholder: "Example: v0.1.0 or commit abc1234"
+    validations:
+      required: true
+
+  - type: textarea
+    id: command
+    attributes:
+      label: Command run
+      description: Paste the exact command that failed.
+      render: shell
+      placeholder: "pcast dsp render s02-sess12 --preset dialog-v2 --json"
+    validations:
+      required: true
+
+  - type: textarea
+    id: behavior
+    attributes:
+      label: What happened and what you expected
+      description: State the actual error or exit code, then the result you expected.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment details
+      description: Paste `pcast doctor --json` output. If `doctor` is not built yet, list your compiler, CMake, FFmpeg, and Whisper versions.
+      render: json
+    validations:
+      required: false
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Relevant log or stderr output
+      description: Keep logs short and remove local usernames or secrets if needed.
+      render: text
+    validations:
+      required: false
+
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Before submitting
+      options:
+        - label: I removed private show data, raw audio, API keys, and copyrighted files.
+          required: true

@@ -1,0 +1,44 @@
+name: Feature request
+description: Suggest a change to pcast or propose a new workflow step.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        `pcast` stays small and focused on real podcast editing needs. Ideas that add heavy GPU, ML, or cloud dependencies usually belong in an external `pcast-*` plugin.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: Problem to solve
+      description: Describe the concrete editing task that feels slow, manual, or blocked today.
+    validations:
+      required: true
+
+  - type: dropdown
+    id: placement
+    attributes:
+      label: Best fit
+      options:
+        - pcast core CLI
+        - External pcast-* plugin
+        - pcast-mcp
+        - Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: proposal
+    attributes:
+      label: Proposed change
+      description: Share how the command, manifest field, or plugin behavior should work.
+    validations:
+      required: true
+
+  - type: textarea
+    id: alternatives
+    attributes:
+      label: Workarounds tried
+      description: Optional. List any scripts, FFmpeg flags, or manual steps you use today.
+    validations:
+      required: false
